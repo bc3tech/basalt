@@ -1,0 +1,17 @@
+{
+  // The CUDA 13 devel toolkit and the build tools; see the Dockerfile.
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  // The Blackwell cards reach the container through the NVIDIA container
+  // runtime, for the GPU tests and for `basalt serve`. Building needs no GPU.
+  "runArgs": ["--gpus", "all"],
+  // The server's port, so the API is reachable from the host while the server
+  // runs inside the container.
+  "forwardPorts": [8080],
+  // The venv at the workspace root, as the release archive's: requirements-test.txt
+  // carries requirements.txt plus the test dependencies CI installs. The
+  // safe.directory entry keeps git happy about the mounted workspace's owner.
+  "postCreateCommand": "cd \"${containerWorkspaceFolder}\" && git config --global --add safe.directory \"${containerWorkspaceFolder}\" && python3 -m venv .venv && .venv/bin/pip install -r requirements-test.txt pytest pytest-xdist"
+}

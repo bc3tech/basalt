@@ -62,6 +62,17 @@ The served port is `server.port` (8080) and the mapped host port has to match it
 
 Benchmark and quality numbers describe native runs, not the container.
 
+## Dev container
+
+`.devcontainer/` builds a development image on the same CUDA 13 base as the release image: the CUDA devel toolkit with CMake,
+Ninja, ccache, Git and Python 3.12 (Ubuntu 24.04's GCC 13), plus the FFmpeg libraries the server loads for video. Open it with
+VS Code's *Dev Containers: Reopen in Container*, the `devcontainer` CLI or Codespaces.
+
+The workspace is mounted in, and a `.venv` is made at its root with `requirements-test.txt` (which carries `requirements.txt`)
+plus pytest, so the server, the tools and the tests run as on a host. `--gpus all` passes the Blackwell cards through for the
+GPU tests and for serving; building needs no GPU. Build and test with the commands in [building](building.md); name ccache as
+the compiler launchers (`-DCMAKE_C_COMPILER_LAUNCHER=ccache` and the two sibling options) to speed up rebuilds.
+
 ## Platform code
 
 OS code lives only behind the platform layer: [platform code](architecture/platform-code.md).

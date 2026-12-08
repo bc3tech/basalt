@@ -1,6 +1,7 @@
 # Building and testing
 
-The build commands are in the [README](../README.md). Windows: [platforms](platforms.md).
+The build commands are in the [README](../README.md). Windows: [platforms](platforms.md). A ready toolchain: open the
+[dev container](platforms.md#dev-container).
 
 ## What is in the repository
 
