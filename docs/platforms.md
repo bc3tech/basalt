@@ -66,7 +66,8 @@ Benchmark and quality numbers describe native runs, not the container.
 
 `.devcontainer/` builds a development image on the same CUDA 13 base as the release image: the CUDA devel toolkit with CMake,
 Ninja, ccache, Git and Python 3.12 (Ubuntu 24.04's GCC 13), plus the FFmpeg libraries the server loads for video. Open it with
-VS Code's *Dev Containers: Reopen in Container*, the `devcontainer` CLI or Codespaces.
+VS Code's *Dev Containers: Reopen in Container*, the `devcontainer` CLI or Codespaces. `.vscode/extensions.json` recommends the
+Dev Containers extension, so VS Code prompts to install it when the repository opens.
 
 The workspace is mounted in, and a `.venv` is made at its root with `requirements-test.txt` (which carries `requirements.txt`)
 plus pytest, so the server, the tools and the tests run as on a host. `--gpus all` passes the Blackwell cards through for the
