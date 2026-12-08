@@ -69,10 +69,10 @@ Ninja, ccache, Git and Python 3.12 (Ubuntu 24.04's GCC 13), plus the FFmpeg libr
 VS Code's *Dev Containers: Reopen in Container*, the `devcontainer` CLI or Codespaces. `.vscode/extensions.json` recommends the
 Dev Containers extension, so VS Code prompts to install it when the repository opens.
 
-The workspace is mounted in, and a `.venv` is made at its root with `requirements-test.txt` (which carries `requirements.txt`)
-plus pytest, so the server, the tools and the tests run as on a host. `--gpus all` passes the Blackwell cards through for the
-GPU tests and for serving; building needs no GPU. Build and test with the commands in [building](building.md); name ccache as
-the compiler launchers (`-DCMAKE_C_COMPILER_LAUNCHER=ccache` and the two sibling options) to speed up rebuilds.
+The workspace is mounted in, and `requirements-test.txt` (which carries `requirements.txt`) plus pytest and pytest-xdist are
+installed in the image's Python virtual environment. `--gpus all` passes the Blackwell cards through for the GPU tests and for
+serving; building needs no GPU. Build and test with the commands in [building](building.md); name ccache as the compiler
+launchers (`-DCMAKE_C_COMPILER_LAUNCHER=ccache` and the two sibling options) to speed up rebuilds.
 
 ## Platform code
 
